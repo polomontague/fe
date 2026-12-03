@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "@/components/core/button";
+import { Button } from "@/components/core/buttons";
 import { FormInput } from "@/components/core/common";
 import { Heading4, Paragraph } from "@/components/styled/text";
 import { AgentOption, useAgentSearch } from "@/hooks/useAgentSearch";

@@ -1,6 +1,6 @@
 "use client";
 import { ROUTES } from "@/constants/routes";
-import { Button } from "@/components/core/button";
+import { Button } from "@/components/core/buttons";
 import { FormInput } from "@/components/core/common";
 import { apiPathAgentRegister, apiPathOption } from "@/config/constants";
 import { useGetQuery } from "@/hooks";

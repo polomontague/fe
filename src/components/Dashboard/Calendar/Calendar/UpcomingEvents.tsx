@@ -1,4 +1,4 @@
-import Button from "@/components/core/button/Button/Button";
+import Button from "@/components/core/buttons/Button/Button";
 import { Heading3, Paragraph } from "@/components/styled/text";
 import type { ApiEventN4DGetList } from "need4deed-sdk";
 import { useState } from "react";

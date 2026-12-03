@@ -1,5 +1,5 @@
 import { ROUTES } from "@/constants/routes";
-import { Button } from "@/components/core/button";
+import { Button } from "@/components/core/buttons";
 import { Heading4 } from "@/components/styled/text";
 import { defaultAvatarVolunteerProfile } from "@/config/constants";
 import { recommendedVolunteersKey, useRecommendedVolunteers } from "@/hooks/useRecommendedMatches";

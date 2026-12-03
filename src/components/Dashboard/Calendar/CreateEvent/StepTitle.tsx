@@ -1,5 +1,5 @@
 "use client";
-import Button from "@/components/core/button/Button/Button";
+import Button from "@/components/core/buttons/Button/Button";
 import { Heading2, Heading3 } from "@/components/styled/text";
 import { useClickOutside } from "@/hooks";
 import { CaretDownIcon } from "@phosphor-icons/react";

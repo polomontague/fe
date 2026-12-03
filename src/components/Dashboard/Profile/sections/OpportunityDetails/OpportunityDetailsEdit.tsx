@@ -1,5 +1,5 @@
 import { opportunityFieldStackingThreshold } from "@/config/constants";
-import Button from "@/components/core/button/Button/Button";
+import Button from "@/components/core/buttons/Button/Button";
 import { ErrorMessage } from "@/components/core/common";
 import { EditableField } from "@/components/EditableField/EditableField";
 import { AvailabilityGrid } from "@/components/forms/AvailabilityGrid/AvailabilityGrid";

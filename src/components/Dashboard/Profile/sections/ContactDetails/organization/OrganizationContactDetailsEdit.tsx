@@ -1,4 +1,4 @@
-import Button from "@/components/core/button/Button/Button";
+import Button from "@/components/core/buttons/Button/Button";
 import { EditableField } from "@/components/EditableField/EditableField";
 import { ApiOrganizationContact } from "need4deed-sdk";
 import { Controller, useFormContext } from "react-hook-form";

@@ -1,6 +1,6 @@
 "use client";
 
-import Button from "@/components/core/button/Button/Button";
+import Button from "@/components/core/buttons/Button/Button";
 import { apiPathOpportunity } from "@/config/constants";
 import { useMutationQuery } from "@/hooks";
 import { zodResolver } from "@hookform/resolvers/zod";

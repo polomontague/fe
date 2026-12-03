@@ -1,5 +1,5 @@
 "use client";
-import Button from "@/components/core/button/Button/Button";
+import Button from "@/components/core/buttons/Button/Button";
 import { useUpdateVolunteerProfile } from "@/hooks/useUpdateVolunteerProfile";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { ApiVolunteerGet, Lang } from "need4deed-sdk";

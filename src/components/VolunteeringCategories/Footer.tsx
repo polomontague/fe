@@ -2,7 +2,7 @@ import { ROUTES } from "@/constants/routes";
 import { useTranslation } from "react-i18next";
 import { useRouter } from "next/navigation";
 
-import { Button } from "../core/button";
+import { Button } from "../core/buttons";
 import { BaseFooterContainer } from "../styled/container";
 
 export default function Footer() {

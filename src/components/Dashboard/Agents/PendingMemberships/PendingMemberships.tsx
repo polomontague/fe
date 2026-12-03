@@ -1,5 +1,5 @@
 "use client";
-import { Button } from "@/components/core/button";
+import { Button } from "@/components/core/buttons";
 import { apiPathAgentMembership } from "@/config/constants";
 import { useGetQuery, useMutationQuery } from "@/hooks";
 import { useCurrentUser } from "@/hooks/useCurrentUser";

@@ -1,6 +1,6 @@
 "use client";
 import { ROUTES } from "@/constants/routes";
-import { Button } from "@/components/core/button";
+import { Button } from "@/components/core/buttons";
 import { apiPathUser } from "@/config/constants";
 import { useCurrentUser } from "@/hooks/useCurrentUser";
 import { useRouteLang } from "@/hooks/use-route-lang";

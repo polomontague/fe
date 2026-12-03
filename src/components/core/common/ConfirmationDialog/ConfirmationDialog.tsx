@@ -1,4 +1,4 @@
-import { Button } from "@/components/core/button";
+import { Button } from "@/components/core/buttons";
 import { Modal } from "@/components/core/modal";
 import { ReactNode } from "react";
 import { useTranslation } from "react-i18next";

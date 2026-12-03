@@ -3,7 +3,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { Controller, useForm } from "react-hook-form";
 import { FormInput, VisuallyHiddenInput } from "../../core/common";
 import { useTranslation } from "react-i18next";
-import { Button } from "../../core/button";
+import { Button } from "../../core/buttons";
 import { useMutationQuery } from "@/hooks";
 import { useSearchParams } from "next/navigation";
 import { apiPathPasswordReset } from "@/config/constants";

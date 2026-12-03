@@ -4,7 +4,7 @@ import { ConfirmationDialog } from "@/components/core/common/ConfirmationDialog"
 import { Select } from "@/components/core/common/select";
 import { DashboardListLoading } from "@/components/Dashboard/common/DashboardListLoading";
 import { Paragraph } from "@/components/styled/text";
-import { Button } from "@/components/core/button";
+import { Button } from "@/components/core/buttons";
 import { useEmailTemplate, useEmailTemplates, useReloadEmailTemplate } from "@/hooks/use-email-templates";
 import { EmailTemplateName } from "need4deed-sdk";
 import { useRouter } from "next/navigation";

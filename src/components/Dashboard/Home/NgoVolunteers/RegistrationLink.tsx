@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "@/components/core/button";
+import { Button } from "@/components/core/buttons";
 import { Heading4, Paragraph } from "@/components/styled/text";
 import { useCreateRegistrationLink } from "@/hooks/useCreateRegistrationLink";
 import { ApiAgentRegistrationLinkResponse } from "need4deed-sdk";

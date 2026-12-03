@@ -40,7 +40,7 @@ import {
 } from "./styles";
 import { useGetDistrictGeometry } from "@/hooks/useGetDistrictGeometry";
 import { EntityMarker, MapEntity, SingleMarker } from "./types";
-import { Button } from "@/components/core/button";
+import { Button } from "@/components/core/buttons";
 import { useGetAggregateDistricts } from "@/hooks/useGetAggregateDistricts";
 import { useGetMapMarkers } from "@/hooks/useGetMapMarkers";
 

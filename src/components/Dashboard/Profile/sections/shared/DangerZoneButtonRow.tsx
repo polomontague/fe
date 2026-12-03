@@ -1,4 +1,4 @@
-import { Button } from "@/components/core/button";
+import { Button } from "@/components/core/buttons";
 import { useId } from "react";
 
 import styled from "styled-components";

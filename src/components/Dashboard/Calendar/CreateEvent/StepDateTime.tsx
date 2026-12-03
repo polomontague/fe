@@ -1,6 +1,6 @@
 "use client";
-import Button from "@/components/core/button/Button/Button";
-import { Checkbox } from "@/components/core/button/Checkbox/Checkbox";
+import Button from "@/components/core/buttons/Button/Button";
+import { Checkbox } from "@/components/core/buttons/Checkbox/Checkbox";
 import { Heading2 } from "@/components/styled/text";
 import { useTranslation } from "react-i18next";
 import { EventFormData } from "./CreateEvent";

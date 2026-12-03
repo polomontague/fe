@@ -1,6 +1,6 @@
 "use client";
 import { ROUTES } from "@/constants/routes";
-import { Button } from "@/components/core/button";
+import { Button } from "@/components/core/buttons";
 import { ImageWithGradient } from "@/components/core/image";
 import { FullWidthContainer, OverlayingSectionContainer } from "@/components/styled/container";
 import { CustomHeading, Heading1, Heading4 } from "@/components/styled/text";

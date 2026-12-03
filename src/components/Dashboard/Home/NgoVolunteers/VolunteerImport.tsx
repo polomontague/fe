@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "@/components/core/button";
+import { Button } from "@/components/core/buttons";
 import { Table, TableBody, TableCell, TableContainer, TableRow } from "@/components/core/common/Table";
 import { Heading4, Paragraph } from "@/components/styled/text";
 import { useImportVolunteers } from "@/hooks/useImportVolunteers";

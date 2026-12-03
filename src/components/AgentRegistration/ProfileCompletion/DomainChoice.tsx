@@ -1,4 +1,4 @@
-import { Button } from "@/components/core/button";
+import { Button } from "@/components/core/buttons";
 import { ApiOrganizationGetList } from "need4deed-sdk";
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";

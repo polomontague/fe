@@ -1,4 +1,4 @@
-import Button from "@/components/core/button/Button/Button";
+import Button from "@/components/core/buttons/Button/Button";
 import { AgentRoles } from "@/config/constants";
 import { useUpdateAgentContactMembership } from "@/hooks/useUpdateAgentContactMembership";
 import { zodResolver } from "@hookform/resolvers/zod";

@@ -12,7 +12,7 @@ import { GROUP_BY_LABEL_KEYS, METRIC_OPTIONS } from "./metrics";
 import { StatisticsChart } from "./StatisticsChart";
 import { StatisticsFilters } from "./StatisticsFilters";
 import { StatisticsTable } from "./StatisticsTable";
-import { Button } from "@/components/core/button";
+import { Button } from "@/components/core/buttons";
 import { Card, CardHeader, Container, Legend, LegendItem, Note, Swatch } from "./styles";
 
 export function Statistics() {

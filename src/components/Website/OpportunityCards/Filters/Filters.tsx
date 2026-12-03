@@ -2,8 +2,8 @@
 import { ArrowLeftIcon } from "@phosphor-icons/react";
 import { useTranslation } from "react-i18next";
 import styled from "styled-components";
-import { Button, SwitchButton } from "@/components/core/button";
-import { IconName } from "@/components/core/button/Button/icon";
+import { Button, SwitchButton } from "@/components/core/buttons";
+import { IconName } from "@/components/core/buttons/Button/icon";
 import { Heading4, Paragraph } from "@/components/styled/text";
 import { defaultFilter, OTHER_CATEGORY } from "../constants";
 import { getCategoryLabel } from "../helpers";

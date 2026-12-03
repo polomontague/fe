@@ -14,7 +14,7 @@ import {
 import { AccompanyingDetailsEdit } from "@/components/Dashboard/Profile/sections/AccompanyingDetails/AccompanyingDetailsEdit";
 import { BackButton, PageContainer } from "@/components/Dashboard/Profile/styles";
 import { IconName } from "@/components/Dashboard/Profile/types";
-import Button from "@/components/core/button/Button/Button";
+import Button from "@/components/core/buttons/Button/Button";
 import { apiPathAgent, apiPathOpportunity } from "@/config/constants";
 import { useGetQuery, useMutationQuery } from "@/hooks";
 import { zodResolver } from "@hookform/resolvers/zod";

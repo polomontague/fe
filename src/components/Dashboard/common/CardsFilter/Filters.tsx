@@ -2,8 +2,8 @@ import type { ReactNode } from "react";
 import AccordionFilter from "./AccordionFilter";
 import { useTranslation } from "react-i18next";
 import styled from "styled-components";
-import { Button } from "@/components/core/button";
-import { IconName } from "@/components/core/button/Button/icon";
+import { Button } from "@/components/core/buttons";
+import { IconName } from "@/components/core/buttons/Button/icon";
 import { Heading3 } from "@/components/styled/text";
 
 interface Props {

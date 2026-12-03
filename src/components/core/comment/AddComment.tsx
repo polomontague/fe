@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import styled from "styled-components";
-import { Button } from "../button";
+import { Button } from "../buttons";
 
 interface AddCommentProps {
   onSubmit: (text: string) => Promise<void>;

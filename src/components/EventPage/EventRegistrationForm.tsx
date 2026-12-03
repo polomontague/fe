@@ -1,7 +1,7 @@
 "use client";
 
-import Button from "@/components/core/button/Button/Button";
-import { Checkbox } from "@/components/core/button/Checkbox/Checkbox";
+import Button from "@/components/core/buttons/Button/Button";
+import { Checkbox } from "@/components/core/buttons/Checkbox/Checkbox";
 import { EditableField } from "@/components/EditableField/EditableField";
 import { eventRegisterAnchor } from "@/config/constants";
 import { Heading2, Paragraph } from "@/components/styled/text";

@@ -3,7 +3,7 @@ import { Lang } from "need4deed-sdk";
 import { useRouter } from "next/navigation";
 import { useTranslation } from "react-i18next";
 import styled from "styled-components";
-import { Button } from "@/components/core/button";
+import { Button } from "@/components/core/buttons";
 import { ATag } from "@/components/styled/tags";
 import { Paragraph } from "@/components/styled/text";
 import CloseIcon from "@/components/svg/CloseIcon";

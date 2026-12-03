@@ -1,8 +1,8 @@
 "use client";
 import { useTranslation } from "react-i18next";
 import styled from "styled-components";
-import { Button } from "@/components/core/button";
-import { IconName } from "@/components/core/button/Button/icon";
+import { Button } from "@/components/core/buttons";
+import { IconName } from "@/components/core/buttons/Button/icon";
 import { Search } from "@/components/core/common";
 import { hyphenationStyles } from "@/components/styled/mixins";
 import { Heading2, Heading4, Paragraph } from "@/components/styled/text";

@@ -5,7 +5,7 @@ import React, { useMemo, type ChangeEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { Selected } from "./types";
 import style from "./index.module.css";
-import { Button } from "../core/button";
+import { Button } from "../core/buttons";
 import { LanguageLevel, LanguageObject } from "@/types";
 
 interface Props<T, K extends DeepKeys<T>> {

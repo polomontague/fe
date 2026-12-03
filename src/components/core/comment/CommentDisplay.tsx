@@ -5,7 +5,7 @@ import { useState, useRef } from "react";
 import styled from "styled-components";
 import useOutsideClick from "@/hooks/useOutsideClick";
 import { Paragraph } from "@/components/styled/text";
-import { Button } from "../button";
+import { Button } from "../buttons";
 import { TimedText } from "need4deed-sdk";
 
 interface CommentDisplayProps {

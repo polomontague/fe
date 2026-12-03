@@ -5,7 +5,7 @@ import { de, enUS } from "date-fns/locale";
 import { StatisticsGranularity, StatisticsGroupBy, StatisticsMetric } from "need4deed-sdk";
 import { useTranslation } from "react-i18next";
 import { GRANULARITY_LABEL_KEYS, GROUP_BY_LABEL_KEYS, METRIC_OPTIONS, STATISTICS_MIN_YEAR } from "./metrics";
-import { Button, CheckButton } from "@/components/core/button";
+import { Button, CheckButton } from "@/components/core/buttons";
 import { DateRange, Field, FieldLabel, FiltersRow, Select, ToggleGroup } from "./styles";
 
 type Props = {

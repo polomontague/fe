@@ -4,7 +4,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { Controller, useForm } from "react-hook-form";
 import { FormInput } from "../../core/common";
 import { useTranslation } from "react-i18next";
-import { Button } from "../../core/button";
+import { Button } from "../../core/buttons";
 import { useMutationQuery } from "@/hooks";
 import { apiPathRequestPasswordReset } from "@/config/constants";
 import Link from "next/link";

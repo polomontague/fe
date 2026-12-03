@@ -1,5 +1,5 @@
 import styled from "styled-components";
-import Button from "@/components/core/button/Button/Button";
+import Button from "@/components/core/buttons/Button/Button";
 
 export const Review = styled.div`
   --translation-action-height: var(--button-height);

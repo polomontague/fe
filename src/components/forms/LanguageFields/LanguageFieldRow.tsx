@@ -2,7 +2,7 @@ import { TFunction } from "i18next";
 import { Lang, Option } from "need4deed-sdk";
 import { useTranslation } from "react-i18next";
 
-import { Button } from "@/components/core/button";
+import { Button } from "@/components/core/buttons";
 import useList from "@/hooks/useLists";
 import { LanguageLevel, LanguageObject } from "@/types";
 import style from "../index.module.css";

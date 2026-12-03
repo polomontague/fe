@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 
 import styled from "styled-components";
 
-import { Button } from "../../../core/button";
+import { Button } from "../../../core/buttons";
 import { CustomHeading } from "../../../styled/text";
 
 const ContentDiv = styled.div`

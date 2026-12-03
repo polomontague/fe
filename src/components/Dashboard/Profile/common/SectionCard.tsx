@@ -4,7 +4,7 @@ import styled from "styled-components";
 import { iconNameMap } from "./icon";
 import { IconName } from "../types";
 import { Heading2 } from "@/components/styled/text";
-import { Button } from "@/components/core/button";
+import { Button } from "@/components/core/buttons";
 
 export const Card = styled.div`
   background-color: var(--color-white);

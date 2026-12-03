@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "@/components/core/button";
+import { Button } from "@/components/core/buttons";
 import { ErrorMessage, TextArea } from "@/components/core/common";
 import { Select } from "@/components/core/common/select";
 import { Paragraph } from "@/components/styled/text";

@@ -1,6 +1,6 @@
 "use client";
 import CenteredWrapper from "@/components/core/common/CenteredWrapper";
-import { Button } from "@/components/core/button";
+import { Button } from "@/components/core/buttons";
 import { MultipleProfilesController } from "@/components/Dashboard/Profile/MultipleProfilesController";
 import ProfileLayout from "@/components/Dashboard/Profile/ProfileLayout";
 import { Paragraph } from "@/components/styled/text";

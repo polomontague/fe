@@ -1,7 +1,7 @@
 import { OpportunityVolunteerStatusType } from "need4deed-sdk";
 import { useTranslation } from "react-i18next";
 
-import { Button } from "@/components/core/button";
+import { Button } from "@/components/core/buttons";
 
 import { Actions, MatchActions } from "./accordionStyles";
 import { EmailNoteField } from "./EmailNoteField";

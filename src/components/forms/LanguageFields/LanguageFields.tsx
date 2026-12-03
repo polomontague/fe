@@ -2,7 +2,7 @@ import { TFunction } from "i18next";
 import { Option } from "need4deed-sdk";
 import { useMemo } from "react";
 
-import { Button } from "@/components/core/button";
+import { Button } from "@/components/core/buttons";
 import { LanguageLevel, LanguageObject } from "@/types";
 import style from "../index.module.css";
 import { LanguageFieldRow } from "./LanguageFieldRow";
