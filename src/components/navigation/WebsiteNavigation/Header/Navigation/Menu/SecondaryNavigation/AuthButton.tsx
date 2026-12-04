@@ -1,5 +1,4 @@
 "use client";
-import styled from "styled-components";
 import { useCurrentUser } from "@/hooks/useCurrentUser";
 import { useTranslation } from "react-i18next";
 import { ROUTES } from "@/constants/routes";
