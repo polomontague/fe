@@ -158,16 +158,14 @@ export default function CardsHeader({
               </SearchField>
             )}
             {showListControls && (
-              <div style={{ width: "100%" }}>
-                <FiltersButton
-                  panelId={filtersId}
-                  isFiltersOpen={isFiltersOpen}
-                  onToggle={(event) => {
-                    filtersButton.current = event.currentTarget;
-                    setIsFiltersOpen((open) => !open);
-                  }}
-                />
-              </div>
+              <FiltersButton
+                panelId={filtersId}
+                isFiltersOpen={isFiltersOpen}
+                onToggle={(event) => {
+                  filtersButton.current = event.currentTarget;
+                  setIsFiltersOpen((open) => !open);
+                }}
+              />
             )}
             {showListControls && showSort && (
               <SortBy sortOrder={sortOrder} onChange={onSortOrderChange} extraOptions={extraSortOptions} />
