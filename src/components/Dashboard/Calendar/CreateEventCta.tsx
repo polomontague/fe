@@ -1,18 +1,16 @@
-import Button from "@/components/core/buttons/Button/Button";
+import { LinkButton } from "@/components/core/buttons";
+import { ROUTES } from "@/constants/routes";
 import { useTranslation } from "react-i18next";
 
 interface Props {
-  onCreate: () => void;
+  date?: string | null;
 }
 
-export function CreateEventCta({ onCreate }: Props) {
-  const { t } = useTranslation();
-  return (
-    <Button
-      text={t("dashboard.calendar.createEvent")}
-      onClick={onCreate}
-      width="auto"
-      padding="var(--button-padding)"
-    />
-  );
+export function CreateEventCta({ date }: Props) {
+  const {
+    t,
+    i18n: { language },
+  } = useTranslation();
+
+  return <LinkButton inline href={ROUTES.calendarCreate(language, date)} label={t("dashboard.calendar.createEvent")} />;
 }

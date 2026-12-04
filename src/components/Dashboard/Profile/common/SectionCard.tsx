@@ -4,7 +4,7 @@ import styled from "styled-components";
 import { iconNameMap } from "./icon";
 import { IconName } from "../types";
 import { Heading2 } from "@/components/styled/text";
-import { Button } from "@/components/core/buttons";
+import { Button, LinkButton } from "@/components/core/buttons";
 
 export const Card = styled.div`
   background-color: var(--color-white);
@@ -26,7 +26,8 @@ const CardHeader = styled.div`
     align-items: stretch;
     flex-direction: column;
 
-    > button {
+    > button,
+    > a {
       align-self: flex-start;
       max-width: 100%;
       white-space: normal;
@@ -60,6 +61,8 @@ export interface SectionCardProps extends PropsWithChildren {
   headerButtonName?: string;
   headerButtonDisabled?: boolean;
   onHeaderButtonClick?: () => void;
+  /** Renders the header button as a link instead of calling onHeaderButtonClick. */
+  headerButtonHref?: string;
   subComponent?: ReactNode;
 }
 
@@ -69,6 +72,7 @@ export const SectionCard = ({
   headerButtonName,
   headerButtonDisabled,
   onHeaderButtonClick,
+  headerButtonHref,
   subComponent,
 }: SectionCardProps) => {
   return (
@@ -79,7 +83,9 @@ export const SectionCard = ({
           <Heading2>{title}</Heading2>
         </CardHeaderInfo>
 
-        {headerButtonName && (
+        {headerButtonName && headerButtonHref && <LinkButton inline href={headerButtonHref} label={headerButtonName} />}
+
+        {headerButtonName && !headerButtonHref && (
           <Button
             onClick={onHeaderButtonClick || (() => {})}
             text={headerButtonName}

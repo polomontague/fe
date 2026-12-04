@@ -73,6 +73,7 @@ export const LanguageSelector = ({ breakpoint }: LanguageSelectorProps) => {
   return (
     <Wrapper onKeyDown={handleKeyDown} onBlur={handleBlur}>
       <IconButton
+        color="blue"
         ref={toggleRef}
         aria={{
           label: t("website.header.language"),

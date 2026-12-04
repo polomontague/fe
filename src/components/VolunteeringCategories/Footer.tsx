@@ -1,21 +1,21 @@
 import { ROUTES } from "@/constants/routes";
 import { useTranslation } from "react-i18next";
-import { useRouter } from "next/navigation";
-
-import { Button } from "../core/buttons";
+import { LinkButton } from "../core/buttons";
 import { BaseFooterContainer } from "../styled/container";
 
 export default function Footer() {
-  const { t, i18n } = useTranslation();
-  const router = useRouter();
+  const {
+    t,
+    i18n: { language },
+  } = useTranslation();
 
   return (
     <BaseFooterContainer id="footer-container">
-      <Button
-        onClick={() => {
-          router.push(ROUTES.volunteer(i18n.language));
-        }}
-        text={t("website.volunteeringCategories.footerButton")}
+      <LinkButton
+        inline
+        color="blue"
+        href={ROUTES.volunteer(language)}
+        label={t("website.volunteeringCategories.footerButton")}
       />
     </BaseFooterContainer>
   );

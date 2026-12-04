@@ -205,9 +205,9 @@ export const useVolunteerProfileSections = (volunteer: ApiVolunteerGet | undefin
         headerButtonName: opportunityId
           ? t("dashboard.volunteerProfile.suggestButtonName")
           : t("dashboard.volunteerProfile.findOppButtonName"),
-        onHeaderButtonClick: opportunityId
-          ? () => setIsSuggestDialogOpen(true)
-          : () => router.push(`${ROUTES.opportunities(i18n.language)}?volunteer=${volunteer.id}`),
+        ...(opportunityId
+          ? { onHeaderButtonClick: () => setIsSuggestDialogOpen(true) }
+          : { headerButtonHref: ROUTES.opportunities(i18n.language, { volunteer: String(volunteer.id) }) }),
       }),
       ...(isAgent && {
         headerButtonName: ownsVolunteer

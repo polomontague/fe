@@ -1,11 +1,11 @@
-import Button from "@/components/core/buttons/Button/Button";
+import { SecondaryLinkButton, Button } from "@/components/core/buttons";
 import { CalendarBlankIcon, LinkIcon, MapPinIcon, UsersThreeIcon } from "@phosphor-icons/react";
 import type { ApiEventN4DGetList } from "need4deed-sdk";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "react-toastify";
 import styled from "styled-components";
-
+import { ROUTES } from "@/constants/routes";
 import { eventDateRange } from "@/utils/calendar";
 import { getEventRegistrationHref, getHttpUrl } from "@/utils/events";
 import { EventRegistrationsDialog } from "./EventRegistrationsDialog";
@@ -19,12 +19,15 @@ interface Props {
 }
 
 export function EventCard({ event, variant = "card", onEdit, onDelete, onPublicationChange }: Props) {
-  const { t, i18n } = useTranslation();
+  const {
+    t,
+    i18n: { language },
+  } = useTranslation();
   const hasExternalRegistration = Boolean(getHttpUrl(event.linkRSVP));
   const copySignUpLink = async () => {
     try {
       await navigator.clipboard.writeText(
-        new URL(getEventRegistrationHref(event, i18n.language), window.location.origin).href,
+        new URL(getEventRegistrationHref(event, language), window.location.origin).href,
       );
       toast.success(t("dashboard.calendar.signUpLinkCopied"));
     } catch {
@@ -41,7 +44,7 @@ export function EventCard({ event, variant = "card", onEdit, onDelete, onPublica
       <Bar>
         <BarDetails>
           <strong>{event.title}</strong>
-          <time>{eventDateRange(event, i18n.language)}</time>
+          <time>{eventDateRange(event, language)}</time>
         </BarDetails>
         <BarActions>
           <TextButton type="button" onClick={() => onPublicationChange(event)}>
@@ -78,7 +81,7 @@ export function EventCard({ event, variant = "card", onEdit, onDelete, onPublica
       </CardHeader>
       <Meta>
         <CalendarBlankIcon size={18} />
-        {eventDateRange(event, i18n.language)}
+        {eventDateRange(event, language)}
       </Meta>
       {event.hostName && (
         <Meta>
@@ -93,7 +96,7 @@ export function EventCard({ event, variant = "card", onEdit, onDelete, onPublica
       <Meta>
         <LinkIcon size={18} />
         <Registration
-          href={getEventRegistrationHref(event, i18n.language)}
+          href={getEventRegistrationHref(event, language)}
           {...(hasExternalRegistration && { target: "_blank", rel: "noopener noreferrer" })}
         >
           {t(
@@ -128,15 +131,10 @@ export function EventCard({ event, variant = "card", onEdit, onDelete, onPublica
           backgroundcolor="var(--color-aubergine)"
           textColor="var(--color-white)"
         />
-        <Button
-          text={t("dashboard.calendar.editEvent")}
-          onClick={() => onEdit(event)}
-          width="auto"
-          textFontSize="var(--font-size-sm)"
-          padding="var(--spacing-8) var(--spacing-16)"
-          backgroundcolor="transparent"
-          border="var(--border-width-medium) solid var(--color-aubergine)"
-          textColor="var(--color-aubergine)"
+        <SecondaryLinkButton
+          inline
+          href={ROUTES.calendarEdit(language, event.id)}
+          label={t("dashboard.calendar.editEvent")}
         />
         <Button
           text={t("dashboard.calendar.deleteEvent")}

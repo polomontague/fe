@@ -58,5 +58,3 @@ export enum LegacyTimeSlot {
   AFTERNOON = "14-17",
   EVENING = "17-20",
 }
-
-export const volunteerContactEmail = "volunteer@need4deed.org";

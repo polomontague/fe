@@ -93,6 +93,7 @@ export const MoreMenu = ({ id, breakpoint, open, onRequestClose, children }: Mor
       >
         <Header $breakpoint={breakpoint}>
           <IconButton
+            color="blue"
             aria={{
               label: t("website.header.closeMenu"),
             }}

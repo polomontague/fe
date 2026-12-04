@@ -40,7 +40,7 @@ import {
 } from "./styles";
 import { useGetDistrictGeometry } from "@/hooks/useGetDistrictGeometry";
 import { EntityMarker, MapEntity, SingleMarker } from "./types";
-import { Button } from "@/components/core/buttons";
+import { LinkButton } from "@/components/core/buttons";
 import { useGetAggregateDistricts } from "@/hooks/useGetAggregateDistricts";
 import { useGetMapMarkers } from "@/hooks/useGetMapMarkers";
 
@@ -208,12 +208,15 @@ const MapCard = ({
     router.push(pathname + questionMark + params.toString(), { scroll: false });
   };
 
-  const handleBackToOverview = () => {
-    const params = new URLSearchParams(searchParams.toString());
-    params.delete("page");
-    params.delete(QueryParamsKeys.DISTRICT);
-    router.push(pathname + questionMark + params.toString(), { scroll: false });
+  const entityListRoute: Record<MapEntity, typeof ROUTES.volunteers> = {
+    [MapEntity.AGENT]: ROUTES.organizations,
+    [MapEntity.OPPORTUNITY]: ROUTES.opportunities,
+    [MapEntity.VOLUNTEER]: ROUTES.volunteers,
   };
+  const overviewParams = new URLSearchParams(searchParams.toString());
+  overviewParams.delete("page");
+  overviewParams.delete(QueryParamsKeys.DISTRICT);
+  const overviewHref = entityListRoute[entity](i18n.resolvedLanguage ?? i18n.language, overviewParams);
 
   const getViewLink = (view: string) => {
     const params = new URLSearchParams(searchParams.toString());
@@ -241,11 +244,7 @@ const MapCard = ({
               </DistrictMapStatus>
             )}
           </div>
-          <Button
-            text={t("dashboard.map.backToOverview")}
-            textColor="var(--color-white)"
-            onClick={handleBackToOverview}
-          />
+          <LinkButton inline href={overviewHref} label={t("dashboard.map.backToOverview")} />
         </DistrictSelectedHeader>
       )}
       {hasMapError && <DistrictMapStatus role="alert">{t("dashboard.map.loadError")}</DistrictMapStatus>}

@@ -160,9 +160,9 @@ export const useOpportunityProfileSections = (opportunity: ApiOpportunityGet | u
             headerButtonName: volunteerId
               ? t("dashboard.opportunityProfile.volunteersSec.suggestButtonName")
               : t("dashboard.opportunityProfile.volunteersSec.findVolunteers"),
-            onHeaderButtonClick: volunteerId
-              ? () => setIsSuggestDialogOpen(true)
-              : () => router.push(`${ROUTES.volunteers(i18n.language)}?opportunity=${opportunity.id}`),
+            ...(volunteerId
+              ? { onHeaderButtonClick: () => setIsSuggestDialogOpen(true) }
+              : { headerButtonHref: ROUTES.volunteers(i18n.language, { opportunity: String(opportunity.id) }) }),
           }),
         subComponent: (
           <>
@@ -199,8 +199,7 @@ export const useOpportunityProfileSections = (opportunity: ApiOpportunityGet | u
       iconName: IconName.ShootingStar,
       title: t("dashboard.opportunityProfile.duplicateOpportunity"),
       headerButtonName: t("dashboard.opportunityProfile.duplicateOpportunity"),
-      onHeaderButtonClick: () =>
-        router.push(`${ROUTES.newOpportunity(i18n.language)}?duplicateOpportunityId=${opportunity.id}`),
+      headerButtonHref: ROUTES.newOpportunity(i18n.language, { duplicateOpportunityId: String(opportunity.id) }),
     });
   }
 
@@ -225,9 +224,7 @@ export const useOpportunityProfileSections = (opportunity: ApiOpportunityGet | u
             onDeleteClick={() => setIsDeleteDialogOpen(true)}
             deleteDisabled={isDeleting}
             transferButtonText={t("dashboard.opportunityProfile.dangerZone.transferButton")}
-            onTransferClick={() =>
-              router.push(`${ROUTES.organizations(i18n.language)}?transferOpportunity=${opportunity.id}`)
-            }
+            transferHref={ROUTES.organizations(i18n.language, { transferOpportunity: String(opportunity.id) })}
           />
           {isDeleteDialogOpen && (
             <ConfirmationDialog

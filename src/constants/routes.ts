@@ -1,46 +1,62 @@
+export type RouteParams = ConstructorParameters<typeof URLSearchParams>[0];
+
+const withParams = (path: string, params?: RouteParams) => {
+  const query = new URLSearchParams(params).toString();
+  return query ? `${path}?${query}` : path;
+};
+
 export const ROUTES = {
-  home: (lang: string) => `/${lang}`,
-  about: (lang: string) => `/${lang}/about`,
-  volunteer: (lang: string) => `/${lang}/volunteer`,
-  volunteerForm: (lang: string) => `/${lang}/forms/volunteer`,
-  events: (lang: string) => `/${lang}/events`,
-  event: (lang: string, id: number) => `/${lang}/events/${id}`,
-  announcement: (lang: string) => `/${lang}/announcement`,
-  forOrganizations: (lang: string) => `/${lang}/for-organizations`,
-  faq: (lang: string) => `/${lang}/faq`,
-  legal: (lang: string) => `/${lang}/legal`,
-  privacy: (lang: string) => `/${lang}/privacy`,
-  agreement: (lang: string) => `/${lang}/agreement`,
-  racGuidelines: (lang: string) => `/${lang}/rac-guidelines`,
+  home: (lang: string, params?: RouteParams) => withParams(`/${lang}`, params),
+  about: (lang: string, params?: RouteParams) => withParams(`/${lang}/about`, params),
+  volunteer: (lang: string, params?: RouteParams) => withParams(`/${lang}/volunteer`, params),
+  volunteerForm: (lang: string, params?: RouteParams) => withParams(`/${lang}/forms/volunteer`, params),
+  events: (lang: string, params?: RouteParams) => withParams(`/${lang}/events`, params),
+  event: (lang: string, id: number, params?: RouteParams) => withParams(`/${lang}/events/${id}`, params),
+  announcement: (lang: string, params?: RouteParams) => withParams(`/${lang}/announcement`, params),
+  forOrganizations: (lang: string, params?: RouteParams) => withParams(`/${lang}/for-organizations`, params),
+  faq: (lang: string, params?: RouteParams) => withParams(`/${lang}/faq`, params),
+  legal: (lang: string, params?: RouteParams) => withParams(`/${lang}/legal`, params),
+  privacy: (lang: string, params?: RouteParams) => withParams(`/${lang}/privacy`, params),
+  agreement: (lang: string, params?: RouteParams) => withParams(`/${lang}/agreement`, params),
+  racGuidelines: (lang: string, params?: RouteParams) => withParams(`/${lang}/rac-guidelines`, params),
 
-  login: (lang: string) => `/${lang}/login`,
-  forgotPassword: (lang: string) => `/${lang}/forgot-password`,
-  resetPassword: (lang: string) => `/${lang}/reset-password`,
-  registerOrganization: (lang: string) => `/${lang}/register/organization`,
-  registerOrganizationComplete: (lang: string) => `/${lang}/register/organization/complete`,
-  registerVolunteer: (lang: string) => `/${lang}/register/volunteer`,
-  registerVolunteerComplete: (lang: string) => `/${lang}/register/volunteer/complete`,
+  login: (lang: string, params?: RouteParams) => withParams(`/${lang}/login`, params),
+  forgotPassword: (lang: string, params?: RouteParams) => withParams(`/${lang}/forgot-password`, params),
+  resetPassword: (lang: string, params?: RouteParams) => withParams(`/${lang}/reset-password`, params),
+  registerOrganization: (lang: string, params?: RouteParams) => withParams(`/${lang}/register/organization`, params),
+  registerOrganizationComplete: (lang: string, params?: RouteParams) =>
+    withParams(`/${lang}/register/organization/complete`, params),
+  registerVolunteer: (lang: string, params?: RouteParams) => withParams(`/${lang}/register/volunteer`, params),
+  registerVolunteerComplete: (lang: string, params?: RouteParams) =>
+    withParams(`/${lang}/register/volunteer/complete`, params),
 
-  dashboard: (lang: string) => `/${lang}/dashboard`,
-  volunteers: (lang: string) => `/${lang}/volunteers`,
-  volunteerDetail: (lang: string, id: number) => `/${lang}/volunteers/${id}`,
-  opportunities: (lang: string) => `/${lang}/opportunities`,
-  opportunityDetail: (lang: string, id: number) => `/${lang}/opportunities/${id}`,
-  newOpportunity: (lang: string) => `/${lang}/opportunities/new`,
-  organizations: (lang: string) => `/${lang}/organizations`,
-  organizationDetail: (lang: string, id: number) => `/${lang}/organizations/${id}`,
-  operatorDetail: (lang: string, id: number) => `/${lang}/organizations/operators/${id}`,
-  discussions: (lang: string) => `/${lang}/discussions`,
-  calendar: (lang: string) => `/${lang}/calendar`,
-  calendarCreate: (lang: string) => `/${lang}/calendar/create`,
-  calendarEdit: (lang: string, id: number) => `/${lang}/calendar/${id}/edit`,
-  metrics: (lang: string) => `/${lang}/metrics`,
-  settings: (lang: string) => `/${lang}/settings`,
-  accounts: (lang: string) => `/${lang}/accounts`,
-  emails: (lang: string) => `/${lang}/emails`,
-  help: (lang: string) => `/${lang}/help`,
-  domains: (lang: string) => `/${lang}/organizations/domains`,
-  ngoVolunteers: (lang: string) => `/${lang}/organizations/volunteers`,
+  dashboard: (lang: string, params?: RouteParams) => withParams(`/${lang}/dashboard`, params),
+  volunteers: (lang: string, params?: RouteParams) => withParams(`/${lang}/volunteers`, params),
+  volunteerDetail: (lang: string, id: number, params?: RouteParams) => withParams(`/${lang}/volunteers/${id}`, params),
+  opportunities: (lang: string, params?: RouteParams) => withParams(`/${lang}/opportunities`, params),
+  opportunityDetail: (lang: string, id: number, params?: RouteParams) =>
+    withParams(`/${lang}/opportunities/${id}`, params),
+  newOpportunity: (lang: string, params?: RouteParams) => withParams(`/${lang}/opportunities/new`, params),
+  organizations: (lang: string, params?: RouteParams) => withParams(`/${lang}/organizations`, params),
+  organizationDetail: (lang: string, id: number, params?: RouteParams) =>
+    withParams(`/${lang}/organizations/${id}`, params),
+  operatorDetail: (lang: string, id: number, params?: RouteParams) =>
+    withParams(`/${lang}/organizations/operators/${id}`, params),
+  discussions: (lang: string, params?: RouteParams) => withParams(`/${lang}/discussions`, params),
+  calendar: (lang: string, params?: RouteParams) => withParams(`/${lang}/calendar`, params),
+  calendarCreate: (lang: string, date?: string | null, params?: RouteParams) => {
+    const query = new URLSearchParams(params);
+    if (date) query.set("date", date);
+    return withParams(`/${lang}/calendar/create`, query);
+  },
+  calendarEdit: (lang: string, id: number, params?: RouteParams) => withParams(`/${lang}/calendar/${id}/edit`, params),
+  metrics: (lang: string, params?: RouteParams) => withParams(`/${lang}/metrics`, params),
+  settings: (lang: string, params?: RouteParams) => withParams(`/${lang}/settings`, params),
+  accounts: (lang: string, params?: RouteParams) => withParams(`/${lang}/accounts`, params),
+  emails: (lang: string, params?: RouteParams) => withParams(`/${lang}/emails`, params),
+  help: (lang: string, params?: RouteParams) => withParams(`/${lang}/help`, params),
+  domains: (lang: string, params?: RouteParams) => withParams(`/${lang}/organizations/domains`, params),
+  ngoVolunteers: (lang: string, params?: RouteParams) => withParams(`/${lang}/organizations/volunteers`, params),
 } as const;
 
 export const APP_SECTIONS = [

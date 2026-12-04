@@ -1,4 +1,4 @@
-import { Button } from "@/components/core/buttons";
+import { Button, SecondaryLinkButton } from "@/components/core/buttons";
 import { useId } from "react";
 
 import styled from "styled-components";
@@ -27,7 +27,7 @@ type Props = {
   onDeleteClick: () => void;
   deleteDisabled?: boolean;
   transferButtonText?: string;
-  onTransferClick?: () => void;
+  transferHref?: string;
   blockedMessage?: string;
 };
 
@@ -36,21 +36,15 @@ export const DangerZoneButtonRow = ({
   onDeleteClick,
   deleteDisabled,
   transferButtonText,
-  onTransferClick,
+  transferHref,
   blockedMessage,
 }: Props) => {
   const blockedReasonId = useId();
 
   return (
     <Row>
-      {transferButtonText && onTransferClick && (
-        <Button
-          text={transferButtonText}
-          onClick={onTransferClick}
-          backgroundcolor="transparent"
-          textColor="var(--color-aubergine)"
-          border="var(--border-width-medium) solid var(--color-aubergine)"
-        />
+      {transferButtonText && transferHref && (
+        <SecondaryLinkButton inline href={transferHref} label={transferButtonText} />
       )}
       <DeleteColumn>
         <Button

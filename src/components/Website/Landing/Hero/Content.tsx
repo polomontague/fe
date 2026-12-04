@@ -1,10 +1,8 @@
 import { ROUTES } from "@/constants/routes";
 import { useTranslation } from "react-i18next";
 import { useRouter } from "next/navigation";
-
 import styled from "styled-components";
-
-import { Button } from "../../../core/buttons";
+import { LinkButton } from "@/components/core/buttons";
 import { CustomHeading } from "../../../styled/text";
 
 const ContentDiv = styled.div`
@@ -62,15 +60,16 @@ export default function HeroContent() {
         </HeroTextContainer>
 
         <HeroButtonsContainer>
-          <Button
-            backgroundcolor="var(--color-orchid-light)"
-            textColor="var(--color-midnight)"
-            onClick={() => router.push(ROUTES.volunteerForm(i18n.language))}
-            text={t("dashboard.heroSection.buttonJoinVolunteer")}
+          <LinkButton
+            inline
+            color="blue"
+            href={ROUTES.volunteerForm(i18n.language)}
+            label={t("dashboard.heroSection.buttonJoinVolunteer")}
           />
-          <Button
-            onClick={() => router.push(ROUTES.registerOrganization(i18n.language))}
-            text={t("dashboard.heroSection.buttonJoinRefugeeCenter")}
+          <LinkButton
+            inline
+            href={ROUTES.registerOrganization(i18n.language)}
+            label={t("dashboard.heroSection.buttonJoinRefugeeCenter")}
           />
         </HeroButtonsContainer>
       </ContentContainer>

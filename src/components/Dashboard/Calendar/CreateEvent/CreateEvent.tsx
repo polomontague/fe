@@ -5,12 +5,11 @@ import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import styled from "styled-components";
 import { EventN4DType, Lang, type ApiEventN4DCreate, type ApiEventN4DPatch } from "need4deed-sdk";
-import Button from "@/components/core/buttons/Button/Button";
+import { LinkButton } from "@/components/core/buttons";
 import { TypePLZ } from "@/components/forms/types";
 import { isEmptyOrValidPLZ } from "@/components/forms/utils";
 import { useCreateEvent, useEvent, useUpdateEvent } from "@/hooks";
 import { useCheckPLZ } from "@/hooks/use-check-plz";
-
 import { StepDateTime } from "./StepDateTime";
 import { StepLocation } from "./StepLocation";
 import { DESCRIPTION_MAX, SHORT_DESCRIPTION_MAX, StepTitle } from "./StepTitle";
@@ -78,7 +77,10 @@ function isHttpUrl(value: string) {
 }
 
 export function CreateEvent({ eventId }: Props) {
-  const { t, i18n } = useTranslation();
+  const {
+    t,
+    i18n: { language },
+  } = useTranslation();
   const router = useRouter();
   const searchParams = useSearchParams();
   const prefilledDate = searchParams.get("date") ?? "";
@@ -144,19 +146,18 @@ export function CreateEvent({ eventId }: Props) {
   const handleNext = () => setStep((s) => Math.min(s + 1, TOTAL_STEPS));
   const handleBack = () => {
     if (step === 1) {
-      router.push(ROUTES.calendar(i18n.language));
+      router.push(ROUTES.calendar(language));
     } else {
       setStep((s) => s - 1);
     }
   };
-  const handleCancel = () => router.push(ROUTES.calendar(i18n.language));
 
-  const returnToEvents = () => router.push(ROUTES.calendar(i18n.language));
+  const returnToEvents = () => router.push(ROUTES.calendar(language));
   const createEvent = useCreateEvent(returnToEvents);
   const updateEvent = useUpdateEvent(eventId ?? 0, returnToEvents);
 
   const translation = {
-    language: i18n.language === Lang.DE ? Lang.DE : Lang.EN,
+    language: language === Lang.DE ? Lang.DE : Lang.EN,
     title: formData.title,
     subTitle: editingEvent?.subTitle,
     menuTitle: formData.title,
@@ -238,11 +239,11 @@ export function CreateEvent({ eventId }: Props) {
       <PageContent>
         <StateMessage role="alert">
           <p>{t("dashboard.calendar.editLoadError")}</p>
-          <Button
-            text={t("dashboard.calendar.backToCalendar")}
-            onClick={returnToEvents}
-            width="auto"
-            padding="var(--button-padding)"
+          <LinkButton
+            inline
+            color="mint"
+            href={ROUTES.calendar(language)}
+            label={t("dashboard.calendar.backToCalendar")}
           />
         </StateMessage>
       </PageContent>
@@ -265,7 +266,6 @@ export function CreateEvent({ eventId }: Props) {
             hostName={formData.hostName}
             onChange={update}
             onNext={handleNext}
-            onCancel={handleCancel}
             isNextEnabled={isNextEnabled()}
           />
         )}

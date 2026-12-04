@@ -6,12 +6,19 @@ type SecondaryLinkButtonProps = {
   inline?: boolean;
   color?: Color;
   href: string;
+  newTab?: boolean;
   label: string;
 };
 
-export const SecondaryLinkButton = ({ inline = false, color = "lavender", href, label }: SecondaryLinkButtonProps) => {
+export const SecondaryLinkButton = ({
+  inline = false,
+  color = "lavender",
+  href,
+  newTab = false,
+  label,
+}: SecondaryLinkButtonProps) => {
   return (
-    <Button $inline={inline} $color={color} href={href}>
+    <Button $inline={inline} $color={color} href={href} target={newTab ? "_blank" : undefined}>
       {label}
     </Button>
   );

@@ -1,6 +1,6 @@
 "use client";
 import { ROUTES } from "@/constants/routes";
-import { Button } from "@/components/core/buttons";
+import { LinkButton } from "@/components/core/buttons";
 import { Card, CardGrid } from "@/components/styled/card-grid";
 import { Body, Description, Detail, Details, EventCard, Hero, PageContent } from "@/components/styled/eventPageLayout";
 import { Heading1, Heading2, Paragraph } from "@/components/styled/text";
@@ -136,7 +136,10 @@ function getEventTypeLabel(type: EventN4DType, t: TFunction) {
 }
 
 function EventDetails({ event }: { event: ApiEventN4DGetList }) {
-  const { t, i18n } = useTranslation();
+  const {
+    t,
+    i18n: { language },
+  } = useTranslation();
   const externalRegistrationUrl = getHttpUrl(event.linkRSVP);
   const isOver = new Date(event.dateEnd ?? event.date) < new Date();
   const canSignUpHere = !event.linkRSVP && event.active && !isOver;
@@ -171,7 +174,7 @@ function EventDetails({ event }: { event: ApiEventN4DGetList }) {
           <Detail>
             <CalendarBlankIcon size={22} aria-hidden />
             <span>
-              {eventDateRange(event, i18n.language, "Europe/Berlin")} {t("eventPage.berlinTime")}
+              {eventDateRange(event, language, "Europe/Berlin")} {t("eventPage.berlinTime")}
             </span>
           </Detail>
           <Detail>
@@ -187,11 +190,7 @@ function EventDetails({ event }: { event: ApiEventN4DGetList }) {
             </span>
           </Detail>
           {externalRegistrationUrl ? (
-            <Button
-              text={t("eventPage.register")}
-              width="100%"
-              onClick={() => window.open(externalRegistrationUrl, "_blank", "noopener,noreferrer")}
-            />
+            <LinkButton color="mint" href={externalRegistrationUrl} newTab label={t("eventPage.register")} />
           ) : (
             !canSignUpHere && <Paragraph>{t("eventPage.registrationUnavailable")}</Paragraph>
           )}

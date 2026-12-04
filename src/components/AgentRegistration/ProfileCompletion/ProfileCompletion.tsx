@@ -1,6 +1,6 @@
 "use client";
 import { ROUTES } from "@/constants/routes";
-import { Button } from "@/components/core/buttons";
+import { LinkButton, Button } from "@/components/core/buttons";
 import { FormInput } from "@/components/core/common";
 import { apiPathAgentRegister, apiPathOption } from "@/config/constants";
 import { useGetQuery } from "@/hooks";
@@ -259,9 +259,10 @@ export function ProfileCompletion() {
                 ? t("agentRegistration.completed.namedDescription", { name: registration.agentTitle })
                 : t("agentRegistration.completed.description")}
             </SuccessText>
-            <Button
-              text={t("agentRegistration.completed.continue")}
-              onClick={() => router.replace((currentUser ? ROUTES.dashboard : ROUTES.login)(lang))}
+            <LinkButton
+              inline
+              href={currentUser ? ROUTES.dashboard(lang) : ROUTES.login(lang)}
+              label={t("agentRegistration.completed.continue")}
             />
           </SuccessWrapper>
         </Card>

@@ -1,5 +1,5 @@
 "use client";
-import { Button } from "@/components/core/buttons";
+import { LinkButton } from "@/components/core/buttons";
 import { Body, Description, Detail, Details, EventCard, Hero, PageContent } from "@/components/styled/eventPageLayout";
 import { Heading1, Heading2 } from "@/components/styled/text";
 import { CalendarBlankIcon, MapPinIcon, TicketIcon } from "@phosphor-icons/react";
@@ -33,8 +33,11 @@ const RtlTag = styled.span`
 `;
 
 export function EventPageOne() {
-  const { t, i18n } = useTranslation();
-  const isGerman = i18n.language === Lang.DE;
+  const {
+    t,
+    i18n: { language },
+  } = useTranslation();
+  const isGerman = language === Lang.DE;
 
   return (
     <PageContent>
@@ -96,11 +99,7 @@ export function EventPageOne() {
                 {isGerman ? "Eintritt frei mit Anmeldung, auf Deutsch" : "Free entry with registration, held in German"}
               </span>
             </Detail>
-            <Button
-              text={t("eventPage.register")}
-              width="100%"
-              onClick={() => window.open(REGISTRATION_URL, "_blank", "noopener,noreferrer")}
-            />
+            <LinkButton color="mint" href={REGISTRATION_URL} newTab label={t("eventPage.register")} />
           </Details>
         </Body>
 

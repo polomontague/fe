@@ -1,5 +1,5 @@
 "use client";
-import Button from "@/components/core/buttons/Button/Button";
+import { SecondaryLinkButton, Button } from "@/components/core/buttons";
 import { Heading2, Heading3 } from "@/components/styled/text";
 import { useClickOutside } from "@/hooks";
 import { CaretDownIcon } from "@phosphor-icons/react";
@@ -20,6 +20,7 @@ import {
   StyledInput,
   StyledTextarea,
 } from "./styles";
+import { ROUTES } from "@/constants/routes";
 
 const TITLE_MAX = 128;
 const HOST_MAX = 128;
@@ -33,12 +34,14 @@ interface Props {
   hostName: string;
   onChange: (fields: Partial<EventFormData>) => void;
   onNext: () => void;
-  onCancel: () => void;
   isNextEnabled: boolean;
 }
 
-export function StepTitle({ type, title, description, hostName, onChange, onNext, onCancel, isNextEnabled }: Props) {
-  const { t } = useTranslation();
+export function StepTitle({ type, title, description, hostName, onChange, onNext, isNextEnabled }: Props) {
+  const {
+    t,
+    i18n: { language },
+  } = useTranslation();
   const [isTypeOpen, setIsTypeOpen] = useState(false);
   const [activeTypeIndex, setActiveTypeIndex] = useState(0);
   const typeSelectRef = useRef<HTMLDivElement>(null);
@@ -174,14 +177,11 @@ export function StepTitle({ type, title, description, hostName, onChange, onNext
       </FieldGroup>
 
       <ButtonRow>
-        <Button
-          text={t("dashboard.calendar.createForm.cancel")}
-          onClick={onCancel}
-          backgroundcolor="transparent"
-          border="var(--border-width-medium) solid var(--color-aubergine)"
-          textColor="var(--color-aubergine)"
-          width="auto"
-          padding="var(--button-padding)"
+        <SecondaryLinkButton
+          inline
+          color="mint"
+          href={ROUTES.calendar(language)}
+          label={t("dashboard.calendar.createForm.cancel")}
         />
         <Button
           text={t("dashboard.calendar.createForm.next")}

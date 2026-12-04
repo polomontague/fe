@@ -55,8 +55,8 @@ export function useCalendar() {
     .filter((event) => new Date(event.dateEnd ?? event.date) < today)
     .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
 
-  const createEvent = (date?: string) =>
-    router.push(`${ROUTES.calendarCreate(i18n.language)}${date ? `?date=${date}` : ""}`);
+  const createEvent = (date?: string) => router.push(ROUTES.calendarCreate(i18n.language, date));
+
   const editEvent = (event: ApiEventN4DGetList) => router.push(ROUTES.calendarEdit(i18n.language, event.id));
 
   const selectDate = (date: Date, hasEvents: boolean) => {

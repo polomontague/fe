@@ -68,7 +68,7 @@ export const useAgentProfileSections = (agent: ApiAgentProfileGet | undefined) =
       title: t("dashboard.volunteerProfile.opportunities"),
       ...(isOwnProfile && {
         headerButtonName: t("dashboard.agentProfile.opportunitiesSec.postOpportunity"),
-        onHeaderButtonClick: () => router.push(`${ROUTES.newOpportunity(i18n.language)}?agentId=${agent.id}`),
+        headerButtonHref: ROUTES.newOpportunity(i18n.language, { agentId: String(agent.id) }),
       }),
       subComponent: <AgentOpportunities agentId={agent.id} />,
     },

@@ -1,18 +1,17 @@
 "use client";
 import { Lang } from "need4deed-sdk";
-import { useRouter } from "next/navigation";
 import { useTranslation } from "react-i18next";
 import styled from "styled-components";
-import { Button } from "@/components/core/buttons";
-import { ATag } from "@/components/styled/tags";
+import { LinkButton } from "@/components/core/buttons";
 import { Paragraph } from "@/components/styled/text";
 import CloseIcon from "@/components/svg/CloseIcon";
 import { ScreenTypes } from "@/config/constants";
 import { useScreenType } from "@/context/DeviceContext";
-import { CategoryTitle, volunteerContactEmail } from "./constants";
+import { CategoryTitle } from "./constants";
 import { getIconName, getRegisterCtaUrl } from "./helpers";
 import OpportunityCard from "./OpportunityCard";
 import { Opportunity } from "./types";
+import { EMAILS } from "@/constants/emails";
 
 interface Props {
   opportunity: Opportunity;
@@ -20,8 +19,10 @@ interface Props {
 }
 
 export default function OpportunityCardPopup({ opportunity, close }: Props) {
-  const { t, i18n } = useTranslation();
-  const router = useRouter();
+  const {
+    t,
+    i18n: { language },
+  } = useTranslation();
   const isMobile = useScreenType() === ScreenTypes.MOBILE;
 
   return (
@@ -43,22 +44,23 @@ export default function OpportunityCardPopup({ opportunity, close }: Props) {
               <Paragraph fontSize="20px" fontWeight={600}>
                 {t("opportunityPage.popup.register.title")}
               </Paragraph>
-              <Button
-                text={t("opportunityPage.popup.register.button")}
-                onClick={() => router.push(getRegisterCtaUrl(i18n.language as Lang, opportunity))}
+              <LinkButton
+                inline
+                color="blue"
+                href={getRegisterCtaUrl(language as Lang, opportunity)}
+                label={t("opportunityPage.popup.register.button")}
               />
             </span>
             <span>
               <Paragraph fontSize="20px" fontWeight={600}>
                 {t("opportunityPage.popup.apply.title")}
               </Paragraph>
-              <ATag href={`mailto:${volunteerContactEmail}`}>
-                <Button
-                  text={t("opportunityPage.popup.apply.button")}
-                  textColor="var(--color-midnight)"
-                  backgroundcolor="var(--color-orchid)"
-                />
-              </ATag>
+              <LinkButton
+                inline
+                color="blue"
+                href={`mailto: ${EMAILS.volunteering}`}
+                label={t("opportunityPage.popup.apply.button")}
+              />
             </span>
           </CTAsContainer>
         </OpportunityCard>

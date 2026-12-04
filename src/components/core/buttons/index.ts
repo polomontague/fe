@@ -5,3 +5,4 @@ export * from "./CheckButton/CheckButton";
 export * from "./SecondaryButton";
 export * from "./SecondaryLinkButton";
 export * from "./IconButton";
+export * from "./LinkButton";
