@@ -14,6 +14,7 @@ type SecondaryButtonProps = {
     pressed?: boolean;
   };
   label: string;
+  disabled?: boolean;
   onClick?: (evt: MouseEvent<HTMLButtonElement>) => void;
 };
 
@@ -23,6 +24,7 @@ export const SecondaryButton = ({
   inline = false,
   aria,
   label,
+  disabled,
   onClick,
 }: SecondaryButtonProps) => {
   return (
@@ -34,6 +36,7 @@ export const SecondaryButton = ({
       aria-expanded={aria?.expanded}
       aria-describedby={aria?.describedBy}
       aria-pressed={aria?.pressed}
+      disabled={disabled}
       onClick={onClick}
     >
       {label}
@@ -71,6 +74,22 @@ const Button = styled.button<{ $color: Color; $inline: boolean }>`
         : $color === "mint"
           ? "var(--medium-mint)"
           : "var(--medium-blue)"};
+    color: ${({ $color }) =>
+      $color === "lavender"
+        ? "var(--medium-lavender)"
+        : $color === "mint"
+          ? "var(--medium-mint)"
+          : "var(--medium-blue)"};
+  }
+
+  &:disabled {
+    border-color: ${({ $color }) =>
+      $color === "lavender"
+        ? "var(--medium-lavender)"
+        : $color === "mint"
+          ? "var(--medium-mint)"
+          : "var(--medium-blue)"};
+
     color: ${({ $color }) =>
       $color === "lavender"
         ? "var(--medium-lavender)"

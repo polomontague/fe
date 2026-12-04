@@ -1,6 +1,6 @@
 "use client";
 
-import Button from "@/components/core/buttons/Button/Button";
+import { Button, SecondaryButton } from "@/components/core/buttons";
 import { apiPathOpportunity } from "@/config/constants";
 import { useMutationQuery } from "@/hooks";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -66,20 +66,16 @@ export const RefugeeAccommodationCentre = forwardRef<EditableSectionRef, Props>(
         <FormProvider {...methods}>
           <OpportunityAddressFields plzStatus={plz.status} />
           <FormButtonRow>
-            <Button
-              text={t("dashboard.opportunityProfile.accompanyingDetails.cancel")}
+            <SecondaryButton
+              inline
+              label={t("dashboard.opportunityProfile.accompanyingDetails.cancel")}
               onClick={handleCancel}
-              width="auto"
-              padding="var(--volunteer-profile-section-card-header-button-padding)"
-              backgroundcolor="var(--color-white)"
-              textColor="var(--color-aubergine)"
             />
             <Button
-              text={t("dashboard.opportunityProfile.accompanyingDetails.saveChanges")}
-              onClick={handleSubmit}
-              width="auto"
-              padding="var(--volunteer-profile-section-card-header-button-padding)"
+              inline
+              label={t("dashboard.opportunityProfile.accompanyingDetails.saveChanges")}
               disabled={!methods.formState.isDirty || isPending || plz.blocksSubmit}
+              onClick={handleSubmit}
             />
           </FormButtonRow>
         </FormProvider>

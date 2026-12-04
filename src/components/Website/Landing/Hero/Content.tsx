@@ -1,6 +1,5 @@
 import { ROUTES } from "@/constants/routes";
 import { useTranslation } from "react-i18next";
-import { useRouter } from "next/navigation";
 import styled from "styled-components";
 import { LinkButton } from "@/components/core/buttons";
 import { CustomHeading } from "../../../styled/text";
@@ -33,7 +32,6 @@ const HeroButtonsContainer = styled.div`
 
 export default function HeroContent() {
   const { t, i18n } = useTranslation();
-  const router = useRouter();
 
   return (
     <ContentDiv>

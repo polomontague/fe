@@ -153,13 +153,7 @@ export function VolunteerRegistration() {
 
         <Actions>
           <div />
-          <Button
-            text={t("volunteerRegistration.next")}
-            backgroundcolor="var(--color-aubergine)"
-            textColor="var(--color-white)"
-            onClick={handleSubmit}
-            disabled={isSubmitting}
-          />
+          <Button color="blue" label={t("volunteerRegistration.next")} disabled={isSubmitting} onClick={handleSubmit} />
         </Actions>
       </Card>
     </PageWrapper>

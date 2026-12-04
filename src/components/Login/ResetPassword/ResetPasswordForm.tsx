@@ -108,14 +108,7 @@ export function ResetPasswordForm({ onResetSuccess }: Props) {
           />
         )}
       />
-      <Button
-        type="submit"
-        text={t("dashboard.login.resetPassword")}
-        backgroundcolor={canSubmit ? "var(--color-aubergine)" : "var(--color-grey-50)"}
-        textColor={canSubmit ? "var(--color-white)" : "var(--color-grey-400)"}
-        textHoverColor="var(--color-magnolia)"
-        disabled={!canSubmit}
-      />
+      <Button type="submit" label={t("dashboard.login.resetPassword")} disabled={!canSubmit} />
     </StyledForm>
   );
 }

@@ -1,6 +1,6 @@
 "use client";
-
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import styled from "styled-components";
 import { Button } from "../buttons";
 
@@ -10,6 +10,7 @@ interface AddCommentProps {
 }
 
 export function AddComment({ onSubmit, placeholder = "Comment" }: AddCommentProps) {
+  const { t } = useTranslation();
   const [text, setText] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -40,11 +41,10 @@ export function AddComment({ onSubmit, placeholder = "Comment" }: AddCommentProp
         />
         <SubmitButton>
           <Button
-            text="Add comment"
             type="submit"
+            inline
             disabled={isSubmitting || text.trim() === ""}
-            backgroundcolor={text.trim() === "" ? "var(--color-grey-50)" : "var(--color-midnight)"}
-            textColor={text.trim() === "" ? "var(--color-grey-500)" : "var(--color-white)"}
+            label={t("dashboard.commentsSection.addComment")}
           />
         </SubmitButton>
       </AddCommentForm>

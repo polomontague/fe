@@ -1,11 +1,11 @@
 "use client";
 
-import { DotsThreeVertical, Pencil, Trash } from "@phosphor-icons/react";
+import { DotsThreeVerticalIcon, PencilIcon, TrashIcon } from "@phosphor-icons/react";
 import { useState, useRef } from "react";
 import styled from "styled-components";
 import useOutsideClick from "@/hooks/useOutsideClick";
 import { Paragraph } from "@/components/styled/text";
-import { Button } from "../buttons";
+import { Button, SecondaryButton } from "../buttons";
 import { TimedText } from "need4deed-sdk";
 
 interface CommentDisplayProps {
@@ -99,16 +99,16 @@ export function CommentDisplay({ comment, onPatch, onDelete }: CommentDisplayPro
         {!isEditMode && (
           <MenuContainer ref={dropdownRef}>
             <MenuButton onClick={() => setIsDropdownOpen(!isDropdownOpen)}>
-              <DotsThreeVertical size={20} color="var(--color-grey-700)" style={{ transform: "rotate(90deg)" }} />
+              <DotsThreeVerticalIcon size={20} color="var(--color-grey-700)" style={{ transform: "rotate(90deg)" }} />
             </MenuButton>
             {isDropdownOpen && (
               <DropdownMenu>
                 <DropdownItem onClick={handleEdit}>
-                  <Pencil size={16} />
+                  <PencilIcon size={16} />
                   <span>Edit comment</span>
                 </DropdownItem>
                 <DropdownItem onClick={handleDeleteClick} $isDanger>
-                  <Trash size={16} />
+                  <TrashIcon size={16} />
                   <span>Delete comment</span>
                 </DropdownItem>
               </DropdownMenu>
@@ -126,21 +126,8 @@ export function CommentDisplay({ comment, onPatch, onDelete }: CommentDisplayPro
             rows={3}
           />
           <EditActions>
-            <Button
-              text="Cancel"
-              onClick={handleCancel}
-              disabled={isSubmitting}
-              backgroundcolor="var(--color-white)"
-              textColor="var(--color-midnight)"
-              border="1px solid var(--color-midnight)"
-            />
-            <Button
-              text="Save"
-              onClick={handleSave}
-              disabled={isSubmitting || editedText.trim() === ""}
-              backgroundcolor="var(--color-midnight)"
-              textColor="var(--color-white)"
-            />
+            <SecondaryButton inline label="Cancel" disabled={isSubmitting} onClick={handleCancel} />
+            <Button inline label="Save" disabled={isSubmitting || editedText.trim() === ""} onClick={handleSave} />
           </EditActions>
         </EditContainer>
       ) : (
@@ -157,19 +144,8 @@ export function CommentDisplay({ comment, onPatch, onDelete }: CommentDisplayPro
             <DeleteDialogTitle>Delete comment?</DeleteDialogTitle>
             <DeleteDialogText>{comment.authorName}&apos;s comment will be permanently deleted.</DeleteDialogText>
             <DeleteDialogActions>
-              <Button
-                text="Cancel"
-                onClick={handleDeleteCancel}
-                backgroundcolor="var(--color-white)"
-                textColor="var(--color-midnight)"
-                border="1px solid var(--color-midnight)"
-              />
-              <Button
-                text="Delete"
-                onClick={handleDeleteConfirm}
-                backgroundcolor="var(--color-midnight)"
-                textColor="var(--color-white)"
-              />
+              <SecondaryButton inline label="Cancel" onClick={handleDeleteCancel} />
+              <Button inline label="Delete" onClick={handleDeleteConfirm} />
             </DeleteDialogActions>
           </DeleteDialogContent>
         </DeleteDialog>

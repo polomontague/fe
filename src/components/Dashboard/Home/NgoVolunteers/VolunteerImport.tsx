@@ -86,10 +86,22 @@ export function VolunteerImport({ agentId }: { agentId: number }) {
       {fileError && <Paragraph color="var(--color-red-600)">{fileError}</Paragraph>}
       {file && <Paragraph>{t(`${i18nPrefix}.rowsLoaded`, { count: file.rows.length })}</Paragraph>}
       {file && (
-        <Button text={t(`${i18nPrefix}.preview`)} width="auto" disabled={isPending} onClick={() => submit(true)} />
+        <Button
+          color="blue"
+          inline
+          label={t(`${i18nPrefix}.preview`)}
+          disabled={isPending}
+          onClick={() => submit(true)}
+        />
       )}
       {canImport && (
-        <Button text={t(`${i18nPrefix}.import`)} width="auto" disabled={isPending} onClick={() => submit(false)} />
+        <Button
+          color="blue"
+          inline
+          label={t(`${i18nPrefix}.import`)}
+          disabled={isPending}
+          onClick={() => submit(false)}
+        />
       )}
       {report && <ImportReport report={report} lines={reportLines} />}
     </Section>

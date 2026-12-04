@@ -62,6 +62,98 @@
   color: var(--color-black) !important;
 }
 
+.select-remove-language-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-12);
+  height: 3rem;
+  min-height: 0;
+  width: var(--button-width);
+  padding: var(--button-padding);
+  border: none;
+  border-radius: var(--button-border-radius);
+  background-color: var(--color-white);
+  white-space: pre-wrap;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.select-remove-language-button:hover {
+  background-color: var(--color-orchid-light);
+}
+
+.select-remove-language-button span {
+  font-size: 1rem;
+  font-weight: var(--button-text-font-weight);
+  line-height: var(--button-text-line-height);
+  letter-spacing: var(--button-text-letter-spacing);
+  text-align: var(--button-text-text-align);
+  color: var(--color-aubergine);
+}
+
+.language-remove-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-12);
+  height: auto;
+  min-height: 0;
+  width: var(--button-width);
+  padding: 0.5rem;
+  border: none;
+  border-radius: var(--button-border-radius);
+  background-color: transparent;
+  white-space: pre-wrap;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.language-remove-button span {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: var(--button-text-line-height);
+  letter-spacing: var(--button-text-letter-spacing);
+  text-align: var(--button-text-text-align);
+  color: #4b5bd4;
+}
+
+.add-language-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-12);
+  height: var(--form-input-height);
+  min-height: 0;
+  width: var(--button-width);
+  padding: var(--button-padding);
+  border: 2px solid var(--color-neutral-700);
+  border-radius: var(--button-border-radius);
+  background-color: var(--color-white);
+  white-space: pre-wrap;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.add-language-button:hover {
+  background-color: var(--color-orchid-light);
+}
+
+.add-language-button span {
+  font-size: 20px;
+  font-weight: 400;
+  line-height: var(--button-text-line-height);
+  letter-spacing: var(--button-text-letter-spacing);
+  text-align: var(--button-text-text-align);
+  color: var(--color-midnight);
+}
+
 .language-button-spacer {
   min-width: 80px;
 }

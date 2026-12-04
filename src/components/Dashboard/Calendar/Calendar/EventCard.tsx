@@ -1,4 +1,4 @@
-import { SecondaryLinkButton, Button } from "@/components/core/buttons";
+import { SecondaryLinkButton, Button, SecondaryButton } from "@/components/core/buttons";
 import { CalendarBlankIcon, LinkIcon, MapPinIcon, UsersThreeIcon } from "@phosphor-icons/react";
 import type { ApiEventN4DGetList } from "need4deed-sdk";
 import { useState } from "react";
@@ -112,37 +112,19 @@ export function EventCard({ event, variant = "card", onEdit, onDelete, onPublica
         )}
       </Meta>
       <Actions>
-        <Button
-          text={t("dashboard.calendar.registrations.open")}
+        <SecondaryButton
+          color="mint"
+          inline
+          label={t("dashboard.calendar.registrations.open")}
           onClick={() => setIsRegistrationsOpen(true)}
-          width="auto"
-          textFontSize="var(--font-size-sm)"
-          padding="var(--spacing-8) var(--spacing-16)"
-          backgroundcolor="transparent"
-          border="var(--border-width-medium) solid var(--color-aubergine)"
-          textColor="var(--color-aubergine)"
         />
-        <Button
-          text={publicationActionLabel}
-          onClick={() => onPublicationChange(event)}
-          width="auto"
-          textFontSize="var(--font-size-sm)"
-          padding="var(--spacing-8) var(--spacing-16)"
-          backgroundcolor="var(--color-aubergine)"
-          textColor="var(--color-white)"
-        />
+        <Button color="mint" inline label={publicationActionLabel} onClick={() => onPublicationChange(event)} />
         <SecondaryLinkButton
           inline
           href={ROUTES.calendarEdit(language, event.id)}
           label={t("dashboard.calendar.editEvent")}
         />
-        <Button
-          text={t("dashboard.calendar.deleteEvent")}
-          onClick={() => onDelete(event)}
-          width="auto"
-          textFontSize="var(--font-size-sm)"
-          padding="var(--spacing-8) var(--spacing-16)"
-        />
+        <Button color="mint" inline label={t("dashboard.calendar.deleteEvent")} onClick={() => onDelete(event)} />
       </Actions>
       {isRegistrationsOpen && <EventRegistrationsDialog event={event} onClose={() => setIsRegistrationsOpen(false)} />}
     </Card>

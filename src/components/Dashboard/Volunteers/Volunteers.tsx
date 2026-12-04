@@ -295,7 +295,8 @@ export function Volunteers() {
       <VolunteersContainer role="alert">
         <ErrorMessage message={t("message.errorGeneric")} />
         <Button
-          text={t("dashboard.volunteers.retry")}
+          color="blue"
+          label={t("dashboard.volunteers.retry")}
           onClick={() => queryClient.invalidateQueries({ queryKey: USER_QUERY_KEY })}
         />
       </VolunteersContainer>

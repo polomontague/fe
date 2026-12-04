@@ -5,7 +5,6 @@ import React, { useMemo, type ChangeEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { Selected } from "./types";
 import style from "./index.module.css";
-import { Button } from "../core/buttons";
 import { LanguageLevel, LanguageObject } from "@/types";
 
 interface Props<T, K extends DeepKeys<T>> {
@@ -131,18 +130,17 @@ export default function SelectInputField<T, K extends DeepKeys<T>>({
         </select>
       </label>
       {showRemove && (
-        <Button
+        <button
+          type="button"
+          className={style["select-remove-language-button"]}
           onClick={(e: React.MouseEvent<HTMLButtonElement>) => {
             e.preventDefault();
             removeLanguage(id);
             handlePrevValue();
           }}
-          text={t("form.becomeVolunteer.fields.languages.removeLanguage")}
-          textFontSize="1rem"
-          backgroundcolor="var(--color-white)"
-          textColor="var(--color-aubergine)"
-          height="3rem"
-        />
+        >
+          <span>{t("form.becomeVolunteer.fields.languages.removeLanguage")}</span>
+        </button>
       )}
     </div>
   );

@@ -87,12 +87,10 @@ export const SectionCard = ({
 
         {headerButtonName && !headerButtonHref && (
           <Button
-            onClick={onHeaderButtonClick || (() => {})}
-            text={headerButtonName}
-            height="var(--volunteer-profile-section-card-header-button-height)"
-            textFontSize="var(--volunteer-profile-section-card-header-button-textFontSize)"
-            padding="var(--volunteer-profile-section-card-header-button-padding)"
+            inline
+            label={headerButtonName}
             disabled={headerButtonDisabled}
+            onClick={onHeaderButtonClick || (() => {})}
           />
         )}
       </CardHeader>

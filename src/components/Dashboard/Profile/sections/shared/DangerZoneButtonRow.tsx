@@ -1,6 +1,5 @@
 import { Button, SecondaryLinkButton } from "@/components/core/buttons";
 import { useId } from "react";
-
 import styled from "styled-components";
 
 const Row = styled.div`
@@ -48,12 +47,13 @@ export const DangerZoneButtonRow = ({
       )}
       <DeleteColumn>
         <Button
-          text={deleteButtonText}
-          onClick={onDeleteClick}
-          backgroundcolor="var(--color-aubergine)"
-          textColor="var(--color-white)"
+          inline
+          aria={{
+            describedBy: deleteDisabled && blockedMessage ? blockedReasonId : undefined,
+          }}
+          label={deleteButtonText}
           disabled={deleteDisabled}
-          aria-describedby={deleteDisabled && blockedMessage ? blockedReasonId : undefined}
+          onClick={onDeleteClick}
         />
         {deleteDisabled && blockedMessage && <HelperText id={blockedReasonId}>{blockedMessage}</HelperText>}
       </DeleteColumn>

@@ -127,13 +127,7 @@ export function AgentRegistration() {
 
         <Actions>
           <div />
-          <Button
-            text={t("agentRegistration.next")}
-            backgroundcolor="var(--color-aubergine)"
-            textColor="var(--color-white)"
-            onClick={handleSubmit}
-            disabled={isSubmitting}
-          />
+          <Button label={t("agentRegistration.next")} disabled={isSubmitting} onClick={handleSubmit} />
         </Actions>
       </Card>
     </PageWrapper>

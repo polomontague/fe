@@ -1,5 +1,4 @@
 import styled from "styled-components";
-import Button from "@/components/core/buttons/Button/Button";
 
 export const Review = styled.div`
   --translation-action-height: var(--button-height);
@@ -28,18 +27,24 @@ export const Summary = styled.div`
     align-items: flex-start;
   }
 `;
-export const ReviewButton = styled(Button).attrs({
-  backgroundcolor: "var(--color-white)",
-  border: "var(--border-width-medium) solid var(--color-aubergine)",
-  width: "auto",
-  height: "auto",
-  padding: "10px var(--spacing-24)",
-})`
+export const ReviewButton = styled.button`
   display: inline-flex;
+  flex-direction: row;
   align-items: center;
   justify-content: center;
   gap: var(--spacing-12);
+  width: auto;
+  height: auto;
   min-height: var(--translation-action-height);
+  padding: 10px var(--spacing-24);
+  border: var(--border-width-medium) solid var(--color-aubergine);
+  border-radius: var(--button-border-radius);
+  background-color: var(--color-white);
+  white-space: pre-wrap;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    opacity 0.2s ease;
   color: var(--color-aubergine);
   font: inherit;
   font-size: var(--translation-action-font-size);
@@ -50,6 +55,14 @@ export const ReviewButton = styled(Button).attrs({
   max-width: 100%;
   svg {
     flex-shrink: 0;
+  }
+  &:hover {
+    background-color: var(--color-orchid-light);
+  }
+  &:disabled {
+    background-color: var(--color-grey-200);
+    opacity: 0.6;
+    cursor: not-allowed;
   }
   @media (max-width: 767px) {
     padding: var(--spacing-8) var(--spacing-16);

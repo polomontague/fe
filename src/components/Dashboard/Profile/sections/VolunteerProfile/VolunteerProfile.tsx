@@ -1,5 +1,5 @@
 "use client";
-import Button from "@/components/core/buttons/Button/Button";
+import { Button, SecondaryButton } from "@/components/core/buttons";
 import { useUpdateVolunteerProfile } from "@/hooks/useUpdateVolunteerProfile";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { ApiVolunteerGet, Lang } from "need4deed-sdk";
@@ -142,21 +142,18 @@ export const VolunteerProfile = forwardRef<VolunteerProfileRef, Props>(function 
 
       {isEditing && (
         <ButtonRow>
-          <Button
-            text={t("dashboard.volunteerProfile.profileSection.cancel")}
+          <SecondaryButton
+            color="blue"
+            inline
+            label={t("dashboard.volunteerProfile.profileSection.cancel")}
             onClick={handleCancel}
-            width="auto"
-            padding="var(--volunteer-profile-section-card-header-button-padding)"
-            backgroundcolor="var(--color-white)"
-            textColor="var(--color-aubergine)"
-            border="var(--volunteer-profile-section-card-header-button-border)"
           />
           <Button
-            text={t("dashboard.volunteerProfile.profileSection.saveChanges")}
-            onClick={handleSubmit(onSubmit)}
-            width="auto"
-            padding="var(--volunteer-profile-section-card-header-button-padding)"
+            color="blue"
+            inline
+            label={t("dashboard.volunteerProfile.profileSection.saveChanges")}
             disabled={!isDirty || !isValid || isPending}
+            onClick={handleSubmit(onSubmit)}
           />
         </ButtonRow>
       )}

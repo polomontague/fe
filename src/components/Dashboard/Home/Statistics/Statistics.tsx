@@ -1,5 +1,4 @@
 "use client";
-
 import { DashboardListLoading } from "@/components/Dashboard/common/DashboardListLoading";
 import { Heading4, Paragraph } from "@/components/styled/text";
 import { useStatistics } from "@/hooks/useStatistics";
@@ -82,12 +81,12 @@ export function Statistics() {
           </Heading4>
           {chart && !chart.isEmpty && (
             <Button
-              text={t(showTable ? "dashboard.admin.stats.hideTable" : "dashboard.admin.stats.showTable")}
+              inline
+              aria={{
+                expanded: showTable,
+              }}
+              label={t(showTable ? "dashboard.admin.stats.hideTable" : "dashboard.admin.stats.showTable")}
               onClick={() => setShowTable((value) => !value)}
-              backgroundcolor="transparent"
-              textColor="var(--color-aubergine)"
-              padding="0"
-              aria-expanded={showTable}
             />
           )}
         </CardHeader>

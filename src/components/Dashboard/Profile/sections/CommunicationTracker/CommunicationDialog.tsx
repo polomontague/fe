@@ -1,4 +1,4 @@
-import { Button } from "@/components/core/buttons";
+import { Button, SecondaryButton } from "@/components/core/buttons";
 import { Modal } from "@/components/core/modal";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { X } from "@phosphor-icons/react";
@@ -219,22 +219,19 @@ export function CommunicationDialog({ isOpen, onClose, onSave, initialData }: Pr
         ))}
 
         <DialogButtonGroup>
-          <Button
-            text={t("dashboard.communicationSection.cancel", "Cancel")}
+          <SecondaryButton
+            inline
+            label={t("dashboard.communicationSection.cancel", "Cancel")}
             onClick={(e) => {
               e.preventDefault();
               onClose();
             }}
-            backgroundcolor="transparent"
-            textColor="var(--color-aubergine)"
-            border="var(--border-width-medium) solid var(--color-aubergine)"
           />
           <Button
-            text={t("dashboard.communicationSection.save", "Save")}
-            onClick={handleSubmit(onSubmit)}
-            backgroundcolor="var(--color-aubergine)"
-            textColor="var(--color-white)"
+            inline
+            label={t("dashboard.communicationSection.save", "Save")}
             disabled={!isFormValid || !contactType}
+            onClick={handleSubmit(onSubmit)}
           />
         </DialogButtonGroup>
       </DialogForm>

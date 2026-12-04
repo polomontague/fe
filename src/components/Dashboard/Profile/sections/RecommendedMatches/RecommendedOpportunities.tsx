@@ -55,10 +55,9 @@ export function RecommendedOpportunities({ volunteerId, volunteerName }: Props) 
           }
           headerAction={
             <Button
-              text={t("dashboard.volunteerProfile.suggestButtonName")}
+              inline
+              label={t("dashboard.volunteerProfile.suggestButtonName")}
               onClick={() => setSelected(opportunity)}
-              height="40px"
-              padding="0 var(--spacing-16)"
             />
           }
         />

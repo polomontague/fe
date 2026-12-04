@@ -16,16 +16,5 @@ export default function ClearAllFilters<TFilter extends object>({ setFilter, fil
     setFilter(clearFilter);
   };
 
-  return (
-    <Button
-      text={t("dashboard.filters.clearAll")}
-      onClick={handleClick}
-      backgroundcolor="var(--color-white)"
-      textColor="var(--color-midnight)"
-      height="var(--filters-clear-all-button-height)"
-      textFontSize="var(--filters-clear-all-button-text-font-size)"
-      textFontWeight="var(--filters-clear-all-button-text-font-weight)"
-      padding="var(--filters-clear-all-button-padding)"
-    />
-  );
+  return <Button inline label={t("dashboard.filters.clearAll")} onClick={handleClick} />;
 }

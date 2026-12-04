@@ -36,7 +36,7 @@ export const IconButton = ({
       $selected={selected}
       onClick={() => onClick && onClick()}
     >
-      <Icon aria-hidden />
+      <Icon aria-hidden weight="bold" />
     </Button>
   );
 };

@@ -1,5 +1,4 @@
 "use client";
-
 import { DatePickerWithLabel } from "@/components/core/common/DatePicker";
 import { de, enUS } from "date-fns/locale";
 import { StatisticsGranularity, StatisticsGroupBy, StatisticsMetric } from "need4deed-sdk";
@@ -94,14 +93,12 @@ export function StatisticsFilters({
           />
           {(from || to) && (
             <Button
-              text={t("dashboard.admin.stats.clearRange")}
+              inline
+              label={t("dashboard.admin.stats.clearRange")}
               onClick={() => {
                 onFromChange(undefined);
                 onToChange(undefined);
               }}
-              backgroundcolor="transparent"
-              textColor="var(--color-aubergine)"
-              padding="0"
             />
           )}
         </DateRange>

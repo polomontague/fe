@@ -57,7 +57,12 @@ const AgentNotSetUp = () => {
       <SetupPrompt>
         <Paragraph>{t(sent ? "dashboard.profile.setupLinkSent" : "dashboard.profile.notSetUp")}</Paragraph>
         {!sent && (
-          <Button text={t("dashboard.profile.finishSetup")} onClick={() => sendLink(undefined)} disabled={isPending} />
+          <Button
+            inline
+            label={t("dashboard.profile.finishSetup")}
+            disabled={isPending}
+            onClick={() => sendLink(undefined)}
+          />
         )}
       </SetupPrompt>
     </ProfileState>

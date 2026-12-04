@@ -74,14 +74,7 @@ export function ForgotPasswordForm({ onSuccess }: Props) {
         )}
       />
       <EmailButtonDiv>
-        <Button
-          type="submit"
-          text={t("dashboard.login.sendEmail")}
-          backgroundcolor={canSubmit ? "var(--color-aubergine)" : "var(--color-grey-50)"}
-          textColor={canSubmit ? "var(--color-white)" : "var(--color-grey-400)"}
-          textHoverColor="var(--color-magnolia)"
-          disabled={!canSubmit}
-        />
+        <Button type="submit" label={t("dashboard.login.sendEmail")} disabled={!canSubmit} />
         <Link href={ROUTES.login(lang)}>{t("dashboard.login.backToLogin")}</Link>
       </EmailButtonDiv>
     </StyledForm>

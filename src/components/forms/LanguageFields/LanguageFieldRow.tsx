@@ -2,7 +2,6 @@ import { TFunction } from "i18next";
 import { Lang, Option } from "need4deed-sdk";
 import { useTranslation } from "react-i18next";
 
-import { Button } from "@/components/core/buttons";
 import useList from "@/hooks/useLists";
 import { LanguageLevel, LanguageObject } from "@/types";
 import style from "../index.module.css";
@@ -93,20 +92,16 @@ export function LanguageFieldRow({
       )}
       {showRemove ? (
         <div className={style["remove-language-button"]}>
-          <Button
+          <button
+            type="button"
+            className={style["language-remove-button"]}
             onClick={(e: React.MouseEvent<HTMLButtonElement>) => {
               e.preventDefault();
               onRemove(language.id);
             }}
-            text={t("form.becomeVolunteer.fields.languages.removeLanguage")}
-            textFontSize="20px"
-            textFontWeight="600"
-            backgroundcolor="transparent"
-            textColor="#4B5BD4"
-            border="none"
-            height="auto"
-            padding="0.5rem"
-          />
+          >
+            <span>{t("form.becomeVolunteer.fields.languages.removeLanguage")}</span>
+          </button>
         </div>
       ) : (
         <div className={style["language-button-spacer"]} />

@@ -1,7 +1,6 @@
 "use client";
-
 import { ROUTES } from "@/constants/routes";
-import Button from "@/components/core/buttons/Button/Button";
+import { Button, SecondaryButton } from "@/components/core/buttons";
 import { Modal } from "@/components/core/modal/Modal";
 import { EditableField } from "@/components/EditableField/EditableField";
 import { apiPathAgent, cacheTTL } from "@/config/constants";
@@ -140,19 +139,12 @@ export const CreateAgentDialog = ({ isOpen, onClose }: Props) => {
         </ConflictBox>
       )}
       <ButtonRow>
+        <SecondaryButton inline label={t("dashboard.agents.createAgent.cancel")} onClick={handleClose} />
         <Button
-          text={t("dashboard.agents.createAgent.cancel")}
-          onClick={handleClose}
-          width="auto"
-          backgroundcolor="var(--color-white)"
-          textColor="var(--color-aubergine)"
-          border="var(--volunteer-profile-section-card-header-button-border)"
-        />
-        <Button
-          text={t("dashboard.agents.createAgent.submit")}
-          onClick={handleSubmit(onSubmit)}
-          width="auto"
+          inline
+          label={t("dashboard.agents.createAgent.submit")}
           disabled={!isValid || isPending || plz.blocksSubmit}
+          onClick={handleSubmit(onSubmit)}
         />
       </ButtonRow>
     </Modal>

@@ -1,4 +1,4 @@
-import Button from "@/components/core/buttons/Button/Button";
+import { Button, SecondaryButton } from "@/components/core/buttons";
 import { PLZChip } from "@/components/core/common";
 import { EditableField } from "@/components/EditableField/EditableField";
 import { usePLZField } from "@/hooks/use-plz-field";
@@ -112,21 +112,17 @@ export const VolunteerContactDetailsEdit = ({
       </FormDetails>
 
       <FormButtonRow>
-        <Button
-          text={t("dashboard.volunteerProfile.contactDetails.cancel")}
+        <SecondaryButton
+          color="blue"
+          inline
+          label={t("dashboard.volunteerProfile.contactDetails.cancel")}
           onClick={onCancel}
-          width="auto"
-          padding="var(--volunteer-profile-section-card-header-button-padding)"
-          backgroundcolor="var(--color-white)"
-          textColor="var(--color-aubergine)"
-          border="var(--volunteer-profile-section-card-header-button-border)"
         />
         <Button
-          text={t("dashboard.volunteerProfile.contactDetails.saveChanges")}
-          onClick={onSubmit}
-          width="auto"
-          padding="var(--volunteer-profile-section-card-header-button-padding)"
+          color="blue"
+          label={t("dashboard.volunteerProfile.contactDetails.saveChanges")}
           disabled={!isDirty || !isValid || isPending || plz.blocksSubmit}
+          onClick={onSubmit}
         />
       </FormButtonRow>
     </>

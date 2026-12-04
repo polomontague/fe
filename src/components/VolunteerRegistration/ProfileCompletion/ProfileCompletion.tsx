@@ -1,7 +1,7 @@
 "use client";
 
 import { ROUTES } from "@/constants/routes";
-import { Button } from "@/components/core/buttons";
+import { Button, SecondaryButton } from "@/components/core/buttons";
 import { apiPathOption } from "@/config/constants";
 import { useRegisterVolunteer } from "@/hooks/useRegisterVolunteer";
 import { useRouteLang } from "@/hooks/use-route-lang";
@@ -191,13 +191,12 @@ export function ProfileCompletion() {
             {step > 1 ? (
               <formVolunteer.Subscribe selector={(state) => state.isSubmitting}>
                 {(isSubmitting) => (
-                  <Button
-                    text={t("volunteerRegistration.back")}
-                    backgroundcolor="var(--color-white)"
-                    textColor="var(--color-aubergine)"
-                    border="1px solid var(--color-aubergine)"
-                    onClick={handleBack}
+                  <SecondaryButton
+                    color="blue"
+                    inline
+                    label={t("volunteerRegistration.back")}
                     disabled={isSubmitting}
+                    onClick={handleBack}
                   />
                 )}
               </formVolunteer.Subscribe>
@@ -209,22 +208,22 @@ export function ProfileCompletion() {
               <formVolunteer.Subscribe selector={(state) => state.isSubmitting}>
                 {(isSubmitting) => (
                   <Button
+                    color="blue"
+                    inline
                     type="submit"
-                    text={t("volunteerRegistration.submit")}
-                    backgroundcolor="var(--color-aubergine)"
-                    textColor="var(--color-white)"
+                    label={t("volunteerRegistration.submit")}
                     disabled={isSubmitting || tokenMissing}
                   />
                 )}
               </formVolunteer.Subscribe>
             ) : (
               <Button
+                color="blue"
                 type="button"
-                text={t("volunteerRegistration.next")}
-                backgroundcolor="var(--color-aubergine)"
-                textColor="var(--color-white)"
-                onClick={handleNext}
+                inline
+                label={t("volunteerRegistration.next")}
                 disabled={tokenMissing || (step === 1 && plz.blocksSubmit)}
+                onClick={handleNext}
               />
             )}
           </Actions>

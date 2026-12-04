@@ -1,8 +1,6 @@
 import type { MouseEventHandler } from "react";
 import { useTranslation } from "react-i18next";
-import { IconName } from "../../../core/buttons/Button/icon";
-import { ScreenTypes } from "@/config/constants";
-import { useScreenType } from "@/context/DeviceContext";
+import { FadersIcon } from "@phosphor-icons/react";
 import { Button } from "../../../core/buttons";
 
 interface Props {
@@ -13,21 +11,17 @@ interface Props {
 
 export default function FiltersButton({ panelId, isFiltersOpen, onToggle }: Props) {
   const { t } = useTranslation();
-  const screenSize = useScreenType();
-  const isMobile = screenSize === ScreenTypes.MOBILE;
 
   return (
     <Button
-      text={isMobile ? undefined : t("dashboard.filters.button")}
-      backgroundcolor="var(--color-aubergine)"
-      height="var(--opportunities-filters-button-height)"
-      width={isMobile ? "var(--opportunities-filters-button-width)" : undefined}
+      inline
+      aria={{
+        controls: panelId,
+        expanded: isFiltersOpen,
+      }}
+      Icon={FadersIcon}
+      label={t("dashboard.filters.button")}
       onClick={onToggle}
-      iconName={IconName.Faders}
-      iconSize="var(--opportunities-filters-button-icon-size)"
-      aria-controls={panelId}
-      aria-expanded={isFiltersOpen}
-      aria-label={t("dashboard.filters.button")}
     />
   );
 }

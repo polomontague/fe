@@ -2,9 +2,9 @@ import type { ReactNode } from "react";
 import AccordionFilter from "./AccordionFilter";
 import { useTranslation } from "react-i18next";
 import styled from "styled-components";
-import { Button } from "@/components/core/buttons";
-import { IconName } from "@/components/core/buttons/Button/icon";
+import { IconButton } from "@/components/core/buttons";
 import { Heading3 } from "@/components/styled/text";
+import { XIcon } from "@phosphor-icons/react";
 
 interface Props {
   id: string;
@@ -37,14 +37,11 @@ export default function Filters({ id, isOpen, onClose, children }: Props) {
             <Heading3 id={titleId} margin={0}>
               {t("dashboard.filters.title")}
             </Heading3>
-            <Button
-              aria-label={t("dashboard.filters.closeFilters")}
-              iconName={IconName.X}
-              iconSize="var(--spacing-24)"
-              iconColor="var(--color-midnight)"
-              backgroundcolor="var(--color-orchid-subtle)"
-              height="var(--spacing-48)"
-              width="var(--spacing-48)"
+            <IconButton
+              aria={{
+                label: t("dashboard.filters.closeFilters"),
+              }}
+              Icon={XIcon}
               onClick={onClose}
             />
           </PanelHeader>

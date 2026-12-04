@@ -89,11 +89,9 @@ export function DomainChoice({ options, chosenTraegerTitle, organizations, onJoi
       <Actions>
         <div />
         <Button
-          text={isNew ? t("agentRegistration.next") : t("agentRegistration.domain.finish")}
-          backgroundcolor="var(--color-aubergine)"
-          textColor="var(--color-white)"
-          onClick={handleContinue}
+          label={isNew ? t("agentRegistration.next") : t("agentRegistration.domain.finish")}
           disabled={!agentChoice || isSubmitting}
+          onClick={handleContinue}
         />
       </Actions>
     </div>

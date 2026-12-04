@@ -143,15 +143,7 @@ export const LoginForm = ({ onLoginSuccess }: LoginFormProps) => {
       </FormActions>
 
       <SubmitRow>
-        <Button
-          type="submit"
-          width="100%"
-          text={t("dashboard.login.login")}
-          backgroundcolor={canSubmit ? "var(--color-aubergine)" : "var(--color-grey-50)"}
-          textColor={canSubmit ? "var(--color-white)" : "var(--color-grey-400)"}
-          textHoverColor="var(--color-magnolia)"
-          disabled={!canSubmit}
-        />
+        <Button type="submit" label={t("dashboard.login.login")} disabled={!canSubmit} />
       </SubmitRow>
     </LoginFormLayout>
   );

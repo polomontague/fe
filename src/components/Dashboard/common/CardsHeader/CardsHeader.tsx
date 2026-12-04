@@ -1,6 +1,5 @@
 import { ReactNode, useEffect, useId, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-
 import { Paragraph } from "../../../styled/text";
 import type { SearchHandle } from "../../../core/common/Search";
 import { Search } from "../../../core/common";
@@ -159,14 +158,16 @@ export default function CardsHeader({
               </SearchField>
             )}
             {showListControls && (
-              <FiltersButton
-                panelId={filtersId}
-                isFiltersOpen={isFiltersOpen}
-                onToggle={(event) => {
-                  filtersButton.current = event.currentTarget;
-                  setIsFiltersOpen((open) => !open);
-                }}
-              />
+              <div style={{ width: "100%" }}>
+                <FiltersButton
+                  panelId={filtersId}
+                  isFiltersOpen={isFiltersOpen}
+                  onToggle={(event) => {
+                    filtersButton.current = event.currentTarget;
+                    setIsFiltersOpen((open) => !open);
+                  }}
+                />
+              </div>
             )}
             {showListControls && showSort && (
               <SortBy sortOrder={sortOrder} onChange={onSortOrderChange} extraOptions={extraSortOptions} />

@@ -1,4 +1,4 @@
-import Button from "@/components/core/buttons/Button/Button";
+import { Button, SecondaryButton } from "@/components/core/buttons";
 import { EditableField } from "@/components/EditableField/EditableField";
 import { Controller, useFormContext } from "react-hook-form";
 import { useTranslation } from "react-i18next";
@@ -40,21 +40,11 @@ export const OpportunityContactDetailsEdit = ({ onCancel, onSubmit, isPending, o
       </FormDetails>
 
       <FormButtonRow>
+        <SecondaryButton inline label={t("dashboard.opportunityProfile.contactDetails.cancel")} onClick={onCancel} />
         <Button
-          text={t("dashboard.opportunityProfile.contactDetails.cancel")}
-          onClick={onCancel}
-          width="auto"
-          padding="var(--volunteer-profile-section-card-header-button-padding)"
-          backgroundcolor="var(--color-white)"
-          textColor="var(--color-aubergine)"
-          border="var(--volunteer-profile-section-card-header-button-border)"
-        />
-        <Button
-          text={t("dashboard.opportunityProfile.contactDetails.saveChanges")}
-          onClick={onSubmit}
-          width="auto"
-          padding="var(--volunteer-profile-section-card-header-button-padding)"
+          label={t("dashboard.opportunityProfile.contactDetails.saveChanges")}
           disabled={!isDirty || !isValid || isPending}
+          onClick={onSubmit}
         />
       </FormButtonRow>
     </>
